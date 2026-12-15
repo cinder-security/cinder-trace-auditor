@@ -7,7 +7,21 @@ from unittest.mock import patch
 
 from agents.tracing import (agent_span, custom_span, function_span, guardrail_span,
                             handoff_span, set_trace_processors, trace)
-from cinder_trace import TraceAuditor
+from agents.tracing.span_data import SpanData
+from cinder_trace import _TYPES, TraceAuditor
+
+
+class _ExplodingData:
+    """Span data whose type lookup fails with a message that must not leak."""
+
+    @property
+    def type(self):
+        raise RuntimeError("SYNTHETIC_SECRET_IN_EXCEPTION")
+
+
+def _span(span_id, data, trace_id="t", parent_id=None, error=None):
+    return SimpleNamespace(trace_id=trace_id, span_id=span_id, parent_id=parent_id,
+                           span_data=data, error=error)
 
 
 class AuditTests(unittest.TestCase):
@@ -124,3 +138,36 @@ class AuditTests(unittest.TestCase):
         for value in (0, -1, 1.5, True):
             with self.assertRaises(ValueError):
                 TraceAuditor(capacity=value)
+
+    def test_internal_error_marks_run_and_hides_text(self):
+        t = SimpleNamespace(trace_id="t")
+        s = _span("s", _ExplodingData())
+        self.audit.on_trace_start(t)
+        self.audit.on_span_start(s)
+        self.audit.on_span_end(s)
+        self.audit.on_trace_end(t)
+        result = self.audit.drain()
+        self.assertEqual(result["losses"], {"internal_errors": 1})
+        report, = result["reports"]
+        self.assertEqual(report["internal_errors"], 1)
+        self.assertTrue(report["review"])
+        self.assertNotIn("SYNTHETIC_SECRET_IN_EXCEPTION", json.dumps(result))
+
+    def test_internal_error_without_known_trace(self):
+        self.audit.on_span_start(_span("s", None, trace_id=12345))
+        self.assertEqual(self.audit.drain()["losses"], {"internal_errors": 1})
+
+    def test_span_data_without_type_counts_as_other(self):
+        t = SimpleNamespace(trace_id="t")
+        s = _span("s", object())
+        self.audit.on_trace_start(t)
+        self.audit.on_span_start(s)
+        self.audit.on_span_end(s)
+        self.audit.on_trace_end(t)
+        result = self.audit.drain()
+        self.assertFalse(result["losses"])
+        self.assertEqual(result["reports"][0]["spans"], {"other": 1})
+
+    def test_known_types_cover_installed_sdk(self):
+        sdk_types = {cls.type.fget(None) for cls in SpanData.__subclasses__()}
+        self.assertLessEqual(sdk_types, _TYPES, "new SDK span types need review")

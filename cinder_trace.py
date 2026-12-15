@@ -8,7 +8,8 @@ from threading import Lock
 from agents.tracing import TracingProcessor
 
 _TYPES = frozenset(("agent", "function", "guardrail", "handoff", "generation",
-                    "response", "custom", "mcp_tools", "task", "turn"))
+                    "response", "custom", "mcp_tools", "task", "turn",
+                    "transcription", "speech", "speech_group"))
 
 
 @dataclass
@@ -19,6 +20,7 @@ class _Run:
     counts: Counter = field(default_factory=Counter)
     errors: int = 0
     triggered: int = 0
+    internal_errors: int = 0
     truncated: bool = False
     duplicate: bool = False
 
@@ -29,8 +31,10 @@ class _Run:
                     errors=self.errors, guardrails_triggered=self.triggered,
                     missing_parents=missing, unfinished=unfinished,
                     truncated=self.truncated, duplicate_start=self.duplicate,
+                    internal_errors=self.internal_errors,
                     review=bool(self.errors or self.triggered or missing or unfinished
-                                or self.truncated or self.duplicate or reason != "end"))
+                                or self.truncated or self.duplicate or self.internal_errors
+                                or reason != "end"))
 
 
 class TraceAuditor(TracingProcessor):
@@ -55,61 +59,81 @@ class TraceAuditor(TracingProcessor):
             self._lost["overwritten_reports"] += 1
         self._reports.append(self._runs.pop(key).report(reason))
 
-    def on_trace_start(self, trace):
+    def _guarded(self, handler, item):
+        """Run a callback under the lock. An internal failure is counted, never hidden.
+
+        The exception and its text are discarded: they can contain payloads or IDs.
+        """
         with self._lock:
             if self._closed:
                 return
-            key = self._id(trace.trace_id)
-            if key in self._runs:
-                self._runs[key].duplicate = True
-            elif len(self._runs) >= self._reports.maxlen:
-                self._lost["dropped_traces"] += 1
-            else:
-                self._runs[key] = _Run()
+            try:
+                handler(item)
+            except Exception:
+                self._lost["internal_errors"] += 1
+                trace_id = getattr(item, "trace_id", None)
+                if isinstance(trace_id, str):
+                    run = self._runs.get(self._id(trace_id))
+                    if run is not None:
+                        run.internal_errors += 1
+
+    def on_trace_start(self, trace):
+        self._guarded(self._trace_start, trace)
 
     def on_span_start(self, span):
-        with self._lock:
-            if self._closed:
-                return
-            run = self._runs.get(self._id(span.trace_id))
-            if run is None:
-                self._lost["unmatched_starts"] += 1
-                return
-            sid = self._id(span.span_id)
-            if sid in run.started:
-                run.duplicate = True
-            elif len(run.started) >= self._limit:
-                run.truncated = True
-            else:
-                run.started.add(sid)
-                if span.parent_id is not None:
-                    run.parents.add(self._id(span.parent_id))
+        self._guarded(self._span_start, span)
 
     def on_span_end(self, span):
-        with self._lock:
-            if self._closed:
-                return
-            run = self._runs.get(self._id(span.trace_id))
-            sid = self._id(span.span_id)
-            if run is None or sid not in run.started or sid in run.ended:
-                self._lost["unmatched_ends"] += 1
-                return
-            run.ended.add(sid)
-            kind = span.span_data.type
-            run.counts[kind if kind in _TYPES else "other"] += 1
-            run.errors += int(span.error is not None)
-            if kind == "guardrail" and span.span_data.triggered is True:
-                run.triggered += 1
+        self._guarded(self._span_end, span)
 
     def on_trace_end(self, trace):
-        with self._lock:
-            if self._closed:
-                return
-            key = self._id(trace.trace_id)
-            if key in self._runs:
-                self._finish(key, "end")
-            else:
-                self._lost["unmatched_trace_ends"] += 1
+        self._guarded(self._trace_end, trace)
+
+    def _trace_start(self, trace):
+        key = self._id(trace.trace_id)
+        if key in self._runs:
+            self._runs[key].duplicate = True
+        elif len(self._runs) >= self._reports.maxlen:
+            self._lost["dropped_traces"] += 1
+        else:
+            self._runs[key] = _Run()
+
+    def _span_start(self, span):
+        run = self._runs.get(self._id(span.trace_id))
+        if run is None:
+            self._lost["unmatched_starts"] += 1
+            return
+        sid = self._id(span.span_id)
+        if sid in run.started:
+            run.duplicate = True
+        elif len(run.started) >= self._limit:
+            run.truncated = True
+        else:
+            run.started.add(sid)
+            if span.parent_id is not None:
+                run.parents.add(self._id(span.parent_id))
+
+    def _span_end(self, span):
+        run = self._runs.get(self._id(span.trace_id))
+        sid = self._id(span.span_id)
+        if run is None or sid not in run.started or sid in run.ended:
+            self._lost["unmatched_ends"] += 1
+            return
+        data = getattr(span, "span_data", None)
+        kind = getattr(data, "type", None)
+        triggered = kind == "guardrail" and getattr(data, "triggered", None) is True
+        failed = getattr(span, "error", None) is not None
+        run.ended.add(sid)
+        run.counts[kind if isinstance(kind, str) and kind in _TYPES else "other"] += 1
+        run.errors += int(failed)
+        run.triggered += int(triggered)
+
+    def _trace_end(self, trace):
+        key = self._id(trace.trace_id)
+        if key in self._runs:
+            self._finish(key, "end")
+        else:
+            self._lost["unmatched_trace_ends"] += 1
 
     def force_flush(self):
         """Synchronous callbacks leave no export queue to flush."""

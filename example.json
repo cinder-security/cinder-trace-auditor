@@ -13,6 +13,7 @@
       "unfinished": 0,
       "truncated": false,
       "duplicate_start": false,
+      "internal_errors": 0,
       "review": false
     },
     {
@@ -28,6 +29,7 @@
       "unfinished": 0,
       "truncated": false,
       "duplicate_start": false,
+      "internal_errors": 0,
       "review": true
     }
   ],
