@@ -35,4 +35,6 @@ demo.py output matches example.json
 
 Installed wheel cinder_trace_auditor-0.1.1 on Python 3.13 with openai-agents 0.27.0: demo matches example.json
 Branch coverage of cinder_trace.py: 97% (coverage.py, Python 3.13, SDK 0.27.0)
-Run on 2026-12-15 in a Linux cloud container. No live model calls, credentials or production workloads.
+Runs above: 2026-12-15, Linux cloud container.
+Maintainer check, 2026-12-15: Parrot Security OS, Python 3.13.5, fresh venv, pip install . from the 0.1.1 archive: Ran 19 tests OK; demo.py output matches example.json.
+No live model calls, credentials or production workloads in any run.
