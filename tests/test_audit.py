@@ -5,9 +5,17 @@ from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from agents.tracing import (agent_span, custom_span, function_span, guardrail_span,
-                            handoff_span, set_trace_processors, trace)
+from agents.tracing import (
+    agent_span,
+    custom_span,
+    function_span,
+    guardrail_span,
+    handoff_span,
+    set_trace_processors,
+    trace,
+)
 from agents.tracing.span_data import SpanData
+
 from cinder_trace import _TYPES, TraceAuditor
 
 
@@ -48,10 +56,10 @@ class AuditTests(unittest.TestCase):
     def test_no_payloads_or_raw_identifiers(self):
         marker = "SYNTHETIC_PRIVATE_VALUE"
         with trace(marker, metadata={"tag": marker}, group_id=marker) as run:
-            with custom_span(marker, data={"value": marker}):
-                with function_span(marker, input=marker, output=marker) as span:
-                    span.set_error({"message": marker, "data": {"detail": marker}})
-                    state = repr(self.audit._runs)
+            with custom_span(marker, data={"value": marker}), \
+                    function_span(marker, input=marker, output=marker) as span:
+                span.set_error({"message": marker, "data": {"detail": marker}})
+                state = repr(self.audit._runs)
             with guardrail_span(marker, triggered=True):
                 pass
         result = self.audit.drain()

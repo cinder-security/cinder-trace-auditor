@@ -28,6 +28,24 @@ dependencies = ["openai-agents>=0.20.0"]
 
 [project.optional-dependencies]
 socks = ["socksio>=1.0.0"]
+# Tools used by CI and by contributors. Pinned so results are reproducible.
+dev = ["ruff==0.17.7", "mypy==2.4.1", "coverage[toml]==7.18.0"]
+
 
 [tool.setuptools]
 py-modules = ["cinder_trace"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade, comprehensions, simplify, return, bandit
+select = ["E", "W", "F", "I", "B", "UP", "C4", "SIM", "RET", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# unittest-style tests: asserts and fixed synthetic values are expected there.
+"tests/*" = ["S101", "S105", "S106"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["cinder_trace"]

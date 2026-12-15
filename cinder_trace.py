@@ -27,14 +27,14 @@ class _Run:
     def report(self, reason):
         missing = len(self.parents - self.started)
         unfinished = len(self.started - self.ended)
-        return dict(end=reason, spans=dict(sorted(self.counts.items())),
-                    errors=self.errors, guardrails_triggered=self.triggered,
-                    missing_parents=missing, unfinished=unfinished,
-                    truncated=self.truncated, duplicate_start=self.duplicate,
-                    internal_errors=self.internal_errors,
-                    review=bool(self.errors or self.triggered or missing or unfinished
-                                or self.truncated or self.duplicate or self.internal_errors
-                                or reason != "end"))
+        review = bool(self.errors or self.triggered or missing or unfinished
+                      or self.truncated or self.duplicate or self.internal_errors
+                      or reason != "end")
+        return {"end": reason, "spans": dict(sorted(self.counts.items())),
+                "errors": self.errors, "guardrails_triggered": self.triggered,
+                "missing_parents": missing, "unfinished": unfinished,
+                "truncated": self.truncated, "duplicate_start": self.duplicate,
+                "internal_errors": self.internal_errors, "review": review}
 
 
 class TraceAuditor(TracingProcessor):
@@ -147,7 +147,6 @@ class TraceAuditor(TracingProcessor):
 
     def force_flush(self):
         """Synchronous callbacks leave no export queue to flush."""
-        return None
 
     def shutdown(self):
         with self._lock:
@@ -158,8 +157,8 @@ class TraceAuditor(TracingProcessor):
     def drain(self):
         """Consume reports and loss counters atomically, leaving active runs intact."""
         with self._lock:
-            result = dict(reports=list(self._reports), losses=dict(self._lost),
-                          active=len(self._runs))
+            result = {"reports": list(self._reports), "losses": dict(self._lost),
+                      "active": len(self._runs)}
             self._reports.clear()
             self._lost.clear()
             return result

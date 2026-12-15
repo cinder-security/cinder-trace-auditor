@@ -7,14 +7,23 @@ import json
 import unittest
 from unittest.mock import patch
 
-from agents import (Agent, GuardrailFunctionOutput, InputGuardrailTripwireTriggered, Runner,
-                    function_tool, input_guardrail)
+from agents import (
+    Agent,
+    GuardrailFunctionOutput,
+    InputGuardrailTripwireTriggered,
+    Runner,
+    function_tool,
+    input_guardrail,
+)
 from agents.items import ModelResponse
 from agents.models.interface import Model
 from agents.tracing import get_trace_provider, set_trace_processors
 from agents.usage import Usage
-from openai.types.responses import (ResponseFunctionToolCall, ResponseOutputMessage,
-                                    ResponseOutputText)
+from openai.types.responses import (
+    ResponseFunctionToolCall,
+    ResponseOutputMessage,
+    ResponseOutputText,
+)
 
 from cinder_trace import TraceAuditor
 
