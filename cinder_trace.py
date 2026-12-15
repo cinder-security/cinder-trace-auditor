@@ -40,9 +40,18 @@ class _Run:
 class TraceAuditor(TracingProcessor):
     """Register before starting traces. Drain completed summaries periodically."""
 
-    def __init__(self, capacity=128, max_spans=2048):
-        if any(type(n) is not int or n < 1 for n in (capacity, max_spans)):
+    def __init__(self, capacity=128, max_spans=2048, max_active=None):
+        """capacity: completed reports kept until drain().
+        max_spans: spans tracked per trace.
+        max_active: traces tracked at once (default: capacity). When full, the
+        oldest active trace is closed as a partial report with end "evicted",
+        so traces that never end cannot stop the auditor from seeing new ones.
+        """
+        if max_active is None:
+            max_active = capacity
+        if any(type(n) is not int or n < 1 for n in (capacity, max_spans, max_active)):
             raise ValueError("limits must be positive integers")
+        self._max_active = max_active
         self._lock = Lock()
         self._key = token_bytes(32)
         self._runs = {}
@@ -93,9 +102,10 @@ class TraceAuditor(TracingProcessor):
         key = self._id(trace.trace_id)
         if key in self._runs:
             self._runs[key].duplicate = True
-        elif len(self._runs) >= self._reports.maxlen:
-            self._lost["dropped_traces"] += 1
         else:
+            if len(self._runs) >= self._max_active:
+                self._lost["evicted_traces"] += 1
+                self._finish(next(iter(self._runs)), "evicted")
             self._runs[key] = _Run()
 
     def _span_start(self, span):

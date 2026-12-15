@@ -127,17 +127,50 @@ class AuditTests(unittest.TestCase):
         self.assertTrue(result["reports"][0]["truncated"])
         self.assertEqual(result["losses"]["unmatched_ends"], 1)
 
-    def test_capacity(self):
+    def test_capacity_evicts_oldest_active(self):
         auditor = TraceAuditor(capacity=1)
         auditor.on_trace_start(SimpleNamespace(trace_id="first"))
         auditor.on_trace_start(SimpleNamespace(trace_id="second"))
-        self.assertEqual(auditor.drain()["losses"], {"dropped_traces": 1})
+        result = auditor.drain()
+        self.assertEqual(result["losses"], {"evicted_traces": 1})
+        self.assertEqual(result["active"], 1)
+        report, = result["reports"]
+        self.assertEqual(report["end"], "evicted")
+        self.assertTrue(report["review"])
+        auditor.shutdown()
+
+    def test_orphan_traces_do_not_blind_the_auditor(self):
+        auditor = TraceAuditor(capacity=16, max_active=4)
+        for i in range(4):
+            auditor.on_trace_start(SimpleNamespace(trace_id=f"orphan{i}"))
+        for i in range(3):
+            done = SimpleNamespace(trace_id=f"ok{i}")
+            auditor.on_trace_start(done)
+            auditor.on_trace_end(done)
+        result = auditor.drain()
+        ends = [r["end"] for r in result["reports"]]
+        self.assertEqual(ends, ["evicted", "end", "end", "end"])
+        self.assertEqual(result["losses"], {"evicted_traces": 1})
+        self.assertEqual(result["active"], 3)
+        auditor.shutdown()
+
+    def test_late_events_of_evicted_trace_are_counted(self):
+        auditor = TraceAuditor(max_active=1)
+        first, second = SimpleNamespace(trace_id="a"), SimpleNamespace(trace_id="b")
+        auditor.on_trace_start(first)
+        auditor.on_trace_start(second)
+        auditor.on_span_start(_span("s", None, trace_id="a"))
+        auditor.on_trace_end(first)
+        losses = auditor.drain()["losses"]
+        self.assertEqual(losses, {"evicted_traces": 1, "unmatched_starts": 1,
+                                  "unmatched_trace_ends": 1})
         auditor.shutdown()
 
     def test_invalid_limits(self):
         for value in (0, -1, 1.5, True):
-            with self.assertRaises(ValueError):
-                TraceAuditor(capacity=value)
+            for name in ("capacity", "max_spans", "max_active"):
+                with self.assertRaises(ValueError):
+                    TraceAuditor(**{name: value})
 
     def test_internal_error_marks_run_and_hides_text(self):
         t = SimpleNamespace(trace_id="t")

@@ -41,8 +41,9 @@ See [example.json](example.json) for two synthetic runs. The second records one 
 
 - Each report represents one trace in completion order. Counts reflect ended spans, not verified external side effects. Unrecognized types use `other`.
 - Only keyed, process-local digests of IDs are held during active runs. Counts and relationships come from lifecycle events. Missing parents can reflect sampling, external context, late registration or truncation. The processor does not check cycles or reconstruct conversations.
-- Check `losses` and `active` before interpreting results. An empty report list does not demonstrate success. At capacity, additional active traces are dropped and the oldest completed report can be overwritten. Excess spans mark a trace as truncated. A single dropped operation can produce multiple loss counters.
+- Check `losses` and `active` before interpreting results. An empty report list does not demonstrate success. When `max_active` traces are open (default: `capacity`), starting another one closes the oldest active trace as a partial report with `"end": "evicted"` and counts `evicted_traces`, so traces that never end cannot stop the auditor from seeing new ones. Late events from an evicted trace are counted as unmatched. When `capacity` completed reports are waiting, the oldest one is overwritten. Excess spans mark a trace as truncated. A single dropped operation can produce multiple loss counters.
 - Call `drain()` regularly. It consumes completed reports and loss counters, leaving active traces alone. No automatic export or disk writes. The caller owns storage and retention. Aggregates can still reveal usage patterns.
+- A failure inside the auditor is never reported as a clean run. It is counted as `internal_errors` in `losses` and, when the trace is known, in that report, which is then marked for review. The exception text is discarded because it can contain payloads.
 - Processing is synchronous. `force_flush()` has no pending writes. After workers finish, call `shutdown()` once to close any unfinished traces as partial reports and ignore future callbacks, then drain. Create a new instance to restart.
 
 ## Validation
