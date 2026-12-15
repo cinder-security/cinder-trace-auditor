@@ -2,11 +2,11 @@
 
 A local, bounded trace processor for the OpenAI Agents SDK for Python. It answers two questions per workflow: which types of operations finished, and what warrants a closer look? It reports aggregate counts without copying prompts, tool arguments, results, names, metadata, or exception text into reports.
 
-Independent Cinder Security prototype · 0.1.0 · SDK 0.27.0 · no affiliation with OpenAI.
+Independent Cinder Security prototype · 0.1.1 · tested with openai-agents 0.20.0 to 0.27.0 · no affiliation with OpenAI.
 
 ## Try it
 
-Use a fresh process and Python 3.12 or 3.13. Installation needs a package index. The synthetic demo and test suite need no API key, model, GPU or external service.
+Use a fresh process and Python 3.10 to 3.13. Installation needs a package index. The synthetic demo and test suite need no API key, model, GPU or external service.
 
     python3 -m venv .venv
     source .venv/bin/activate
@@ -35,6 +35,15 @@ print(audit.drain())
 
 Tracing must be enabled. This integration observes SDK events, not model internals or actions outside the trace. It does not disable network calls by an application, redact other logs, block tools or enforce permissions.
 
+## Compatibility
+
+| | Tested |
+|---|---|
+| Python | 3.10, 3.11, 3.12, 3.13 |
+| openai-agents | 0.20.0, 0.24.0, 0.26.2, 0.27.0 |
+
+`tests/test_runner_e2e.py` runs a real `Runner` with a tool and an input guardrail against an offline fake model. CI repeats the suite every week against the latest SDK release.
+
 ## Interpret the results
 
 See [example.json](example.json) for two synthetic runs. The second records one function error and one triggered guardrail. A triggered guardrail may indicate a working control. A review flag is a triage signal, not a security verdict.
@@ -48,6 +57,6 @@ See [example.json](example.json) for two synthetic runs. The second records one 
 
 ## Validation
 
-[Verification log](verification.txt) includes the SDK version and local test results. The tests exercise real SDK trace contexts plus synthetic event doubles for exceptional sequences. CI configuration is provided for GitHub Actions. No live model calls or production workloads were tested.
+[Verification log](verification.txt) includes the SDK version and local test results. The tests exercise real SDK trace contexts, the SDK `Runner` with an offline fake model, and synthetic event doubles for exceptional sequences. CI configuration is provided for GitHub Actions. No live model calls or production workloads were tested.
 
 [SDK contribution policy](https://github.com/openai/openai-agents-python/blob/main/CONTRIBUTING.md) · [Tracing interface](https://openai.github.io/openai-agents-python/tracing/)

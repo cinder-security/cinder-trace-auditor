@@ -4,11 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cinder-trace-auditor"
-version = "0.1.0"
+version = "0.1.1"
 description = "Content-free local trace summaries for OpenAI Agents SDK"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["openai-agents==0.27.0"]
+authors = [{ name = "Esteban Ramos Castellanos" }]
+keywords = ["openai-agents", "tracing", "audit", "privacy", "ai-security"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: System :: Monitoring",
+]
+# Tested from 0.20.0 to 0.27.0. No upper bound: CI also runs weekly against the latest SDK.
+dependencies = ["openai-agents>=0.20.0"]
 
 [project.optional-dependencies]
 socks = ["socksio>=1.0.0"]

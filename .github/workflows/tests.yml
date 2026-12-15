@@ -1,13 +1,19 @@
 name: Local SDK tests
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python: ["3.12", "3.13"]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        sdk: ["lowest", "latest"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,6 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install .
+      - name: Install with the lowest supported SDK
+        if: matrix.sdk == 'lowest'
+        run: python -m pip install . "openai-agents==0.20.0"
+      - name: Install with the latest SDK
+        if: matrix.sdk == 'latest'
+        run: python -m pip install --upgrade . openai-agents
+      - run: python -m pip show openai-agents
       - run: python -m unittest discover -s tests -v
       - run: python demo.py | diff -u example.json -

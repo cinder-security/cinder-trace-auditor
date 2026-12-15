@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
+
+## [0.1.1] - unreleased
+
+### Fixed
+- A failure inside a callback no longer produces a report that looks clean. It is counted as `internal_errors` in `losses` and in the affected report, which is marked for review. The exception text is discarded.
+- Traces that never end can no longer stop the auditor from seeing new traces. At the `max_active` limit the oldest active trace is closed as a partial report with `"end": "evicted"` and counted as `evicted_traces`. Before, new traces were dropped as `dropped_traces`.
+- The `transcription`, `speech` and `speech_group` span types are counted under their own names instead of `other`.
+- Span data without a `type` is counted as `other` instead of failing.
+
+### Added
+- `max_active` argument, defaulting to `capacity`.
+- `internal_errors` field in every report.
+- End-to-end tests with the SDK `Runner` and an offline fake model.
+- CI matrix for Python 3.10 to 3.13 with the lowest supported and latest SDK, plus a weekly run.
+
+### Changed
+- `openai-agents>=0.20.0` instead of `==0.27.0`.
+- Package metadata: authors, keywords and classifiers.
+
+## [0.1.0]
+
+- First local version.
