@@ -1,0 +1,36 @@
+{
+  "reports": [
+    {
+      "end": "end",
+      "spans": {
+        "agent": 1,
+        "function": 1,
+        "guardrail": 1
+      },
+      "errors": 0,
+      "guardrails_triggered": 0,
+      "missing_parents": 0,
+      "unfinished": 0,
+      "truncated": false,
+      "duplicate_start": false,
+      "review": false
+    },
+    {
+      "end": "end",
+      "spans": {
+        "agent": 1,
+        "function": 1,
+        "guardrail": 1
+      },
+      "errors": 1,
+      "guardrails_triggered": 1,
+      "missing_parents": 0,
+      "unfinished": 0,
+      "truncated": false,
+      "duplicate_start": false,
+      "review": true
+    }
+  ],
+  "losses": {},
+  "active": 0
+}

@@ -1,0 +1,34 @@
+Python 3.12.16 openai-agents 0.27.0 Cinder 0.1.0
+test_bounded_history (test_audit.AuditTests.test_bounded_history) ... ok
+test_capacity (test_audit.AuditTests.test_capacity) ... ok
+test_invalid_limits (test_audit.AuditTests.test_invalid_limits) ... ok
+test_missing_parent_and_duplicate_end (test_audit.AuditTests.test_missing_parent_and_duplicate_end) ... ok
+test_nested_sdk_events (test_audit.AuditTests.test_nested_sdk_events) ... ok
+test_no_payloads_or_raw_identifiers (test_audit.AuditTests.test_no_payloads_or_raw_identifiers) ... ok
+test_offline_no_socket (test_audit.AuditTests.test_offline_no_socket) ... ok
+test_parallel_workflows (test_audit.AuditTests.test_parallel_workflows) ... ok
+test_shutdown_partial_and_idempotent (test_audit.AuditTests.test_shutdown_partial_and_idempotent) ... ok
+test_span_limit (test_audit.AuditTests.test_span_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.038s
+
+OK
+Installed wheel demo matches example.json
+Python 3.13.5 openai-agents 0.27.0 Cinder 0.1.0
+test_bounded_history (test_audit.AuditTests.test_bounded_history) ... ok
+test_capacity (test_audit.AuditTests.test_capacity) ... ok
+test_invalid_limits (test_audit.AuditTests.test_invalid_limits) ... ok
+test_missing_parent_and_duplicate_end (test_audit.AuditTests.test_missing_parent_and_duplicate_end) ... ok
+test_nested_sdk_events (test_audit.AuditTests.test_nested_sdk_events) ... ok
+test_no_payloads_or_raw_identifiers (test_audit.AuditTests.test_no_payloads_or_raw_identifiers) ... ok
+test_offline_no_socket (test_audit.AuditTests.test_offline_no_socket) ... ok
+test_parallel_workflows (test_audit.AuditTests.test_parallel_workflows) ... ok
+test_shutdown_partial_and_idempotent (test_audit.AuditTests.test_shutdown_partial_and_idempotent) ... ok
+test_span_limit (test_audit.AuditTests.test_span_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.043s
+
+OK
+Installed wheel demo matches example.json
