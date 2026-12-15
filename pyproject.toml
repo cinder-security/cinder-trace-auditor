@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "cinder-trace-auditor"
 version = "0.1.1"
 description = "Content-free local trace summaries for OpenAI Agents SDK"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 authors = [{ name = "Esteban Ramos Castellanos" }]
 keywords = ["openai-agents", "tracing", "audit", "privacy", "ai-security"]

@@ -17,6 +17,7 @@ All notable changes to this project are documented here. The project follows [Se
 - CI matrix for Python 3.10 to 3.13 with the lowest supported and latest SDK, plus a weekly run.
 
 ### Changed
+- Licensed under Apache-2.0 (LICENSE and NOTICE files, SPDX license metadata).
 - `openai-agents>=0.20.0` instead of `==0.27.0`.
 - Package metadata: authors, keywords and classifiers.
 
