@@ -57,9 +57,16 @@ See [example.json](example.json) for two synthetic runs. The second records one 
 
 ## Validation
 
-[Verification log](verification.txt) includes the SDK version and local test results. The tests exercise real SDK trace contexts, the SDK `Runner` with an offline fake model, and synthetic event doubles for exceptional sequences. CI configuration is provided for GitHub Actions. No live model calls or production workloads were tested.
+[Verification log](verification.txt) includes the SDK version and local test results. The tests exercise real SDK trace contexts, the SDK `Runner` with an offline fake model, and synthetic event doubles for exceptional sequences. CI configuration for GitHub Actions runs Ruff, strict mypy, branch coverage (minimum 95%) and the examples. No live model calls or production workloads were tested.
 
 [SDK contribution policy](https://github.com/openai/openai-agents-python/blob/main/CONTRIBUTING.md) · [Tracing interface](https://openai.github.io/openai-agents-python/tracing/)
+
+## Documentation
+
+- [Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Technical privacy policy](docs/PRIVACY.md) · [Versioning policy](docs/VERSIONING.md)
+- [Examples](examples/README.md): add the auditor next to existing processors, audit an offline `Runner` workflow, write reports to JSON Lines.
+- [Guía en español](docs/es/README.md)
+- [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
 
 ## License
 

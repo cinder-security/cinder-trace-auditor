@@ -16,6 +16,15 @@ All notable changes to this project are documented here. The project follows [Se
 - End-to-end tests with the SDK `Runner` and an offline fake model.
 - CI matrix for Python 3.10 to 3.13 with the lowest supported and latest SDK, plus a weekly run.
 
+### Project
+- Documentation: architecture, technical privacy policy, installation guide, versioning policy and a guide in Spanish.
+- SECURITY.md (private vulnerability reporting), CONTRIBUTING.md, SUPPORT.md and CODE_OF_CONDUCT.md (Contributor Covenant 2.1).
+- Three offline examples, run in CI.
+- CI runs Ruff (including flake8-bandit rules), strict mypy and branch coverage with a 95% minimum. Dependabot updates actions and pip dependencies.
+- Issue and pull request templates.
+- Type annotations for `cinder_trace.py`. No runtime change.
+- `dev` extra with pinned Ruff, mypy and coverage versions. Project URLs.
+
 ### Changed
 - Licensed under Apache-2.0 (LICENSE and NOTICE files, SPDX license metadata).
 - `openai-agents>=0.20.0` instead of `==0.27.0`.
