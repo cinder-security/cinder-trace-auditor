@@ -18,6 +18,11 @@ Fixes are released as a new patch version of the latest minor series.
 Use GitHub private vulnerability reporting:
 <https://github.com/cinder-security/cinder-trace-auditor/security/advisories/new>
 
+If you cannot use GitHub, email
+[contact@cindersecurity.io](mailto:contact@cindersecurity.io) with the subject
+"Security: cinder-trace-auditor" and no sensitive details. We will reply with a
+private way to share them.
+
 Please do **not** open a public issue, pull request or discussion for a
 suspected vulnerability.
 

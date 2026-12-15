@@ -18,7 +18,7 @@ All notable changes to this project are documented here. The project follows [Se
 
 ### Project
 - Documentation: architecture, technical privacy policy, installation guide, versioning policy and a guide in Spanish.
-- SECURITY.md (private vulnerability reporting), CONTRIBUTING.md, SUPPORT.md and CODE_OF_CONDUCT.md (Contributor Covenant 2.1).
+- SECURITY.md (private vulnerability reporting), CONTRIBUTING.md, SUPPORT.md and CODE_OF_CONDUCT.md (Contributor Covenant 2.1), with contact@cindersecurity.io as the contact address.
 - Three offline examples, run in CI.
 - CI runs Ruff (including flake8-bandit rules), strict mypy and branch coverage with a 95% minimum. Dependabot updates actions and pip dependencies.
 - Issue and pull request templates.
