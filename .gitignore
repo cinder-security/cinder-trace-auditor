@@ -4,3 +4,7 @@ __pycache__/
 build/
 dist/
 .env
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
