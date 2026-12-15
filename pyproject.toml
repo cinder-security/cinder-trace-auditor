@@ -56,5 +56,13 @@ known-first-party = ["cinder_trace"]
 
 [tool.mypy]
 python_version = "3.10"
-files = ["cinder_trace.py"]
+files = ["cinder_trace.py", "examples"]
 strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["cinder_trace"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 95
