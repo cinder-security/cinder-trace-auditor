@@ -43,3 +43,4 @@ Phase 2 checks, 2026-12-15, Linux cloud container, installed wheel 0.1.1 (reposi
 Python 3.10.20, 3.11.18, 3.12.3, 3.13.18, each with openai-agents 0.20.0 and 0.27.0: Ran 19 tests OK; demo.py output matches example.json; 3 examples OK.
 ruff 0.17.7: all checks passed. mypy 2.4.1 --strict (cinder_trace.py and examples), SDK 0.20.0 and 0.27.0: no issues.
 Branch coverage of cinder_trace.py: 97% (coverage 7.18.0, Python 3.13, SDK 0.27.0). twine check: wheel and sdist passed.
+Maintainer check, 2026-12-15: Parrot Security OS, Python 3.13.5, fresh venv with the dev extra, phase 2 archive: ruff and mypy clean; Ran 19 tests OK; demo.py output matches example.json; branch coverage 97%; 3 examples OK.
