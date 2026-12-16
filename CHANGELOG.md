@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
-## [0.1.1] - unreleased
+## [0.1.1] - 2026-12-15
 
 ### Fixed
 - A failure inside a callback no longer produces a report that looks clean. It is counted as `internal_errors` in `losses` and in the affected report, which is marked for review. The exception text is discarded.
