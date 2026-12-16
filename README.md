@@ -46,7 +46,7 @@ Tracing must be enabled. This integration observes SDK events, not model interna
 
 ## Interpret the results
 
-See [example.json](example.json) for two synthetic runs. The second records one function error and one triggered guardrail. A triggered guardrail may indicate a working control. A review flag is a triage signal, not a security verdict.
+See [example.json](https://github.com/cinder-security/cinder-trace-auditor/blob/main/example.json) for two synthetic runs. The second records one function error and one triggered guardrail. A triggered guardrail may indicate a working control. A review flag is a triage signal, not a security verdict.
 
 - Each report represents one trace in completion order. Counts reflect ended spans, not verified external side effects. Unrecognized types use `other`.
 - Only keyed, process-local digests of IDs are held during active runs. Counts and relationships come from lifecycle events. Missing parents can reflect sampling, external context, late registration or truncation. The processor does not check cycles or reconstruct conversations.
@@ -57,17 +57,17 @@ See [example.json](example.json) for two synthetic runs. The second records one 
 
 ## Validation
 
-[Verification log](verification.txt) includes the SDK version and local test results. The tests exercise real SDK trace contexts, the SDK `Runner` with an offline fake model, and synthetic event doubles for exceptional sequences. CI configuration for GitHub Actions runs Ruff, strict mypy, branch coverage (minimum 95%) and the examples. No live model calls or production workloads were tested.
+[Verification log](https://github.com/cinder-security/cinder-trace-auditor/blob/main/verification.txt) includes the SDK version and local test results. The tests exercise real SDK trace contexts, the SDK `Runner` with an offline fake model, and synthetic event doubles for exceptional sequences. CI configuration for GitHub Actions runs Ruff, strict mypy, branch coverage (minimum 95%) and the examples. No live model calls or production workloads were tested.
 
 [SDK contribution policy](https://github.com/openai/openai-agents-python/blob/main/CONTRIBUTING.md) · [Tracing interface](https://openai.github.io/openai-agents-python/tracing/)
 
 ## Documentation
 
-- [Installation](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Technical privacy policy](docs/PRIVACY.md) · [Versioning policy](docs/VERSIONING.md)
-- [Examples](examples/README.md): add the auditor next to existing processors, audit an offline `Runner` workflow, write reports to JSON Lines.
-- [Guía en español](docs/es/README.md)
-- [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
+- [Installation](https://github.com/cinder-security/cinder-trace-auditor/blob/main/docs/INSTALL.md) · [Architecture](https://github.com/cinder-security/cinder-trace-auditor/blob/main/docs/ARCHITECTURE.md) · [Technical privacy policy](https://github.com/cinder-security/cinder-trace-auditor/blob/main/docs/PRIVACY.md) · [Versioning policy](https://github.com/cinder-security/cinder-trace-auditor/blob/main/docs/VERSIONING.md)
+- [Examples](https://github.com/cinder-security/cinder-trace-auditor/blob/main/examples/README.md): add the auditor next to existing processors, audit an offline `Runner` workflow, write reports to JSON Lines.
+- [Guía en español](https://github.com/cinder-security/cinder-trace-auditor/blob/main/docs/es/README.md)
+- [Contributing](https://github.com/cinder-security/cinder-trace-auditor/blob/main/CONTRIBUTING.md) · [Security policy](https://github.com/cinder-security/cinder-trace-auditor/blob/main/SECURITY.md) · [Support](https://github.com/cinder-security/cinder-trace-auditor/blob/main/SUPPORT.md) · [Code of conduct](https://github.com/cinder-security/cinder-trace-auditor/blob/main/CODE_OF_CONDUCT.md) · [Changelog](https://github.com/cinder-security/cinder-trace-auditor/blob/main/CHANGELOG.md)
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache License 2.0. See [LICENSE](https://github.com/cinder-security/cinder-trace-auditor/blob/main/LICENSE) and [NOTICE](https://github.com/cinder-security/cinder-trace-auditor/blob/main/NOTICE).
