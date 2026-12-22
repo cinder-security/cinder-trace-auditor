@@ -1,46 +1,59 @@
-Python 3.10.20 openai-agents 0.20.0 Cinder 0.1.1 (source tree)
-Ran 19 tests in 0.053s
+Python 3.10.20 openai-agents 0.20.0 Cinder 0.2.0 (source tree)
+Ran 57 tests in 0.206s
+OK
+demo.py output matches example.json; examples basic_add_processor, offline_runner, denial_of_wallet OK
+
+Python 3.10.20 openai-agents 0.29.0 Cinder 0.2.0 (source tree)
+Ran 57 tests in 0.203s
+OK
+demo.py output matches example.json; examples basic_add_processor, offline_runner, denial_of_wallet OK
+
+Python 3.11.18 openai-agents 0.20.0 Cinder 0.2.0 (source tree)
+Ran 57 tests in 0.195s
+OK
+demo.py output matches example.json; examples basic_add_processor, offline_runner, denial_of_wallet OK
+
+Python 3.11.18 openai-agents 0.29.0 Cinder 0.2.0 (source tree)
+Ran 57 tests in 0.188s
+OK
+demo.py output matches example.json; examples basic_add_processor, offline_runner, denial_of_wallet OK
+
+Python 3.12.3 openai-agents 0.20.0 Cinder 0.2.0 (source tree)
+Ran 57 tests in 0.198s
+OK
+demo.py output matches example.json; examples basic_add_processor, offline_runner, denial_of_wallet OK
+
+Python 3.12.3 openai-agents 0.29.0 Cinder 0.2.0 (source tree)
+Ran 57 tests in 0.205s
+OK
+demo.py output matches example.json; examples basic_add_processor, offline_runner, denial_of_wallet OK
+
+Python 3.13.18 openai-agents 0.20.0 Cinder 0.2.0 (source tree)
+Ran 57 tests in 0.185s
+OK
+demo.py output matches example.json; examples basic_add_processor, offline_runner, denial_of_wallet OK
+
+Python 3.13.18 openai-agents 0.29.0 Cinder 0.2.0 (source tree)
+Ran 57 tests in 0.192s
+OK
+demo.py output matches example.json; examples basic_add_processor, offline_runner, denial_of_wallet OK
+
+Python 3.13.18 openai-agents 0.24.0 Cinder 0.2.0 (source tree)
+Ran 57 tests
 OK
 demo.py output matches example.json
 
-Python 3.10.20 openai-agents 0.27.0 Cinder 0.1.1 (source tree)
-Ran 19 tests in 0.061s
+Python 3.13.18 openai-agents 0.26.2 Cinder 0.2.0 (source tree)
+Ran 57 tests
 OK
 demo.py output matches example.json
 
-Python 3.11.18 openai-agents 0.27.0 Cinder 0.1.1 (source tree)
-Ran 19 tests in 0.071s
+Python 3.13.18 openai-agents 0.27.0 Cinder 0.2.0 (source tree)
+Ran 57 tests
 OK
 demo.py output matches example.json
 
-Python 3.12.3 openai-agents 0.20.0 Cinder 0.1.1 (source tree)
-Ran 19 tests in 0.064s
-OK
-demo.py output matches example.json
-
-Python 3.12.3 openai-agents 0.24.0 Cinder 0.1.1 (source tree)
-Ran 19 tests in 0.072s
-OK
-demo.py output matches example.json
-
-Python 3.12.3 openai-agents 0.26.2 Cinder 0.1.1 (source tree)
-Ran 19 tests in 0.071s
-OK
-demo.py output matches example.json
-
-Python 3.13.18 openai-agents 0.27.0 Cinder 0.1.1 (source tree)
-Ran 19 tests in 0.069s
-OK
-demo.py output matches example.json
-
-Installed wheel cinder_trace_auditor-0.1.1 on Python 3.13 with openai-agents 0.27.0: demo matches example.json
-Branch coverage of cinder_trace.py: 97% (coverage.py, Python 3.13, SDK 0.27.0)
-Runs above: 2026-12-15, Linux cloud container.
-Maintainer check, 2026-12-15: Parrot Security OS, Python 3.13.5, fresh venv, pip install . from the 0.1.1 archive: Ran 19 tests OK; demo.py output matches example.json.
+Built wheel and sdist cinder_trace_auditor-0.2.0: twine check --strict PASSED. Installed wheel on Python 3.13 with openai-agents 0.29.0: demo matches example.json
+Ruff and strict mypy clean. Branch coverage of cinder_trace.py: 98% (coverage.py, Python 3.13, SDK 0.29.0)
+Runs above: 2026-12-22, Linux cloud container. Token usage paths checked with the SDK's own OpenAIResponsesModel and OpenAIChatCompletionsModel against offline fake clients.
 No live model calls, credentials or production workloads in any run.
-
-Phase 2 checks, 2026-12-15, Linux cloud container, installed wheel 0.1.1 (repository tooling commit):
-Python 3.10.20, 3.11.18, 3.12.3, 3.13.18, each with openai-agents 0.20.0 and 0.27.0: Ran 19 tests OK; demo.py output matches example.json; 3 examples OK.
-ruff 0.17.7: all checks passed. mypy 2.4.1 --strict (cinder_trace.py and examples), SDK 0.20.0 and 0.27.0: no issues.
-Branch coverage of cinder_trace.py: 97% (coverage 7.18.0, Python 3.13, SDK 0.27.0). twine check: wheel and sdist passed.
-Maintainer check, 2026-12-15: Parrot Security OS, Python 3.13.5, fresh venv with the dev extra, phase 2 archive: ruff and mypy clean; Ran 19 tests OK; demo.py output matches example.json; branch coverage 97%; 3 examples OK.

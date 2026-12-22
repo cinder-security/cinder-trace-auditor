@@ -9,6 +9,8 @@ The following are covered by this policy:
 
 - `cinder_trace.TraceAuditor`: constructor arguments and their defaults,
   `drain()`, `shutdown()`, `force_flush()` and the `TracingProcessor` callbacks;
+- `cinder_trace.ConsumptionPolicy`: its fields and their defaults, and the
+  finding codes and severities;
 - the keys and value types of reports, the `losses` counters and the `drain()`
   result;
 - the supported range of Python and `openai-agents` versions.

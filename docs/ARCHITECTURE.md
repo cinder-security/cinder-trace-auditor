@@ -38,6 +38,10 @@ traces as partial reports and makes later callbacks no-ops.
 | `triggered` | Ended guardrail spans with `triggered is True` |
 | `internal_errors` | Failures inside the auditor for this trace |
 | `truncated`, `duplicate` | Flags for the span limit and repeated starts |
+| `started_at` | Clock reading at trace start, for the duration |
+| `calls`, `calls_without_usage` | Input and output tokens of each model call, and calls without valid usage |
+| `tool_calls`, `tool_calls_without_args` | Ended function spans, and those without arguments in the trace |
+| `last_tool`, `streak`, `max_streak` | Keyed digest of the latest tool call and the current and longest run of identical calls |
 
 IDs are digested with BLAKE2b (16-byte digest) keyed with 32 random bytes from
 `secrets.token_bytes`, created per instance and never exported. Digests exist
@@ -50,22 +54,51 @@ only while a trace is active and never appear in reports. See
 - `span.trace_id`, `span.span_id`, `span.parent_id`
 - `span.span_data.type`, and `span.span_data.triggered` for guardrail spans
 - whether `span.error` is `None`
+- for `generation` and `response` spans, `usage["input_tokens"]` and
+  `usage["output_tokens"]`, kept only when both are non-negative integers
+- for `function` spans, `name` and `input`, only to compute a keyed digest
 
-Nothing else is accessed: not names, inputs, outputs, metadata, usage, model
-settings or the content of errors.
+Nothing else is accessed: not other names, inputs, outputs, metadata, other
+usage fields, model settings or the content of errors.
 
 ## Report
 
 `_Run.report(reason)` produces:
 
 ```json
-{"end": "end", "spans": {"function": 1}, "errors": 0, "guardrails_triggered": 0,
- "missing_parents": 0, "unfinished": 0, "truncated": false,
- "duplicate_start": false, "internal_errors": 0, "review": false}
+{"end": "end", "spans": {"function": 1, "generation": 1}, "errors": 0,
+ "guardrails_triggered": 0, "missing_parents": 0, "unfinished": 0,
+ "truncated": false, "duplicate_start": false, "internal_errors": 0,
+ "trace_complete": true,
+ "consumption": {"model_calls": 1, "model_calls_without_usage": 0,
+                 "input_tokens": 900, "output_tokens": 40, "total_tokens": 940,
+                 "per_call": [{"input_tokens": 900, "output_tokens": 40}],
+                 "output_input_ratio": 0.044, "max_call_output_input_ratio": 0.044,
+                 "tool_calls": 1, "tool_calls_without_args": 0,
+                 "max_identical_tool_calls_in_a_row": 1, "turns": 0,
+                 "duration_s": 0.412},
+ "findings": [], "review": false}
 ```
 
-`end` is `end` (normal), `evicted` or `shutdown`. `review` is true when any
-counter or flag is non-zero or the trace did not end normally.
+`end` is `end` (normal), `evicted` or `shutdown`. `trace_complete` is true when
+the trace ended normally with no open, orphan or truncated spans. `review` is
+true when any counter or flag is non-zero, the trace did not end normally or
+there is a finding.
+
+## Consumption findings
+
+When a report is built, `_Run._findings()` compares the run with the
+`ConsumptionPolicy` given to the constructor and adds, in this order, `LOOP`,
+`TOOL_STORM`, `BUDGET_EXCEEDED`, `OUTPUT_AMPLIFICATION` and `MISSING_SPANS`.
+Each finding is `{"code", "severity", "value", "threshold"}`. Thresholds,
+defaults and their reasons are in the
+[README](../README.md#consumption--denial-of-wallet). Findings are computed
+after the fact, under the same lock, and never change what the SDK does.
+
+The LOOP streak follows `function` spans in the order they end. Each call is
+reduced to a keyed digest of its name and arguments; the streak grows when the
+digest matches the previous call and restarts otherwise. A call without
+arguments in the trace cannot be compared and ends the streak.
 
 ## Limits and loss accounting
 
@@ -81,8 +114,9 @@ counted as `internal_errors`. `drain()` returns and resets these counters with
 the reports, atomically.
 
 Memory is therefore bounded by roughly
-`max_active × max_spans × (3 digests of 16 bytes + set overhead)` plus
-`capacity` small dictionaries.
+`max_active × max_spans × (3 digests of 16 bytes + one pair of token counts +
+set overhead)` plus `capacity` small dictionaries. A report's `per_call` list
+has at most `max_spans` entries.
 
 ## Concurrency
 

@@ -7,9 +7,12 @@ responsible for their own data handling.
 
 ## Principles
 
-1. **Content-free by design.** The auditor never reads or stores prompts,
-   inputs, outputs, tool arguments, tool results, agent or span names,
-   metadata, usage data or error text.
+1. **Content-free by design.** The auditor never stores prompts, inputs,
+   outputs, tool arguments, tool results, agent or span names, metadata or
+   error text. From usage data it keeps two integers per model call. Tool names
+   and arguments are read for one purpose: to compute a keyed digest that tells
+   whether two consecutive tool calls were identical. The text is dropped at
+   once.
 2. **Minimal identifiers.** Trace and span IDs are needed only to pair start and
    end events. They are kept as keyed digests, only while a trace is active.
 3. **Local only.** No network access, no files, no background threads. Reports
@@ -26,16 +29,21 @@ responsible for their own data handling.
 | Span | `span_data.type` | Count span types |
 | Guardrail span | `span_data.triggered` | Count triggered guardrails |
 | Span | `error is None` | Count failed spans (the error is not read) |
+| Generation and response spans | `span_data.usage["input_tokens"]`, `span_data.usage["output_tokens"]` | Token counts per model call. Other usage fields are not read |
+| Function span | `span_data.name`, `span_data.input` | Keyed digest to detect identical consecutive tool calls (LOOP). Not stored |
+| Auditor clock | `time.monotonic()` at trace start and end | Trace duration |
 
 ## What is kept in memory
 
-- Per active trace: keyed BLAKE2b digests (16 bytes) of span and parent IDs, and
-  integer counters. The 32-byte key comes from `secrets.token_bytes`, is created
+- Per active trace: keyed BLAKE2b digests (16 bytes) of span and parent IDs,
+  integer counters, the input and output token counts of each model call, the
+  start time, and one keyed digest of the latest tool call (name and arguments). The 32-byte key comes from `secrets.token_bytes`, is created
   per `TraceAuditor` instance and is never returned or logged. A new instance
   (or a new process) uses a new key, so digests cannot be linked across
   instances.
-- Completed reports waiting for `drain()`: counters, booleans and the fixed
-  labels `end`, `evicted` or `shutdown`. No digests.
+- Completed reports waiting for `drain()`: counters, token counts, ratios, the
+  duration, booleans, the fixed labels `end`, `evicted` or `shutdown`, and
+  findings made of fixed codes, fixed severities and numbers. No digests.
 - Loss counters: integers with fixed names.
 
 When a trace ends, its digests are dropped. `drain()` removes returned reports
@@ -54,8 +62,12 @@ or in `repr()` of the internal state.
 - **Aggregates are still information.** Counts of tool calls, guardrail
   triggers and errors can reveal how and how often an application is used.
   Treat reports as internal operational data.
-- **Timing.** Reports are returned in completion order. Combined with external
-  logs, order and drain time can help correlate a report with a request.
+- **Timing.** Reports are returned in completion order and carry each trace's
+  duration. Combined with external logs, order, duration and drain time can help
+  correlate a report with a request.
+- **Token counts.** Per-call token counts reveal the size of prompts and answers,
+  though not their content. The LOOP digest is never returned, but repeated
+  identical calls are, by design, visible as a finding.
 - **Other processors.** With `add_trace_processor`, the SDK's default exporter
   and any other processor still receive full span data, subject to the SDK's
   own settings such as `RunConfig.trace_include_sensitive_data`. The auditor does
