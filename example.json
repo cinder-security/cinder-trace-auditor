@@ -14,6 +14,23 @@
       "truncated": false,
       "duplicate_start": false,
       "internal_errors": 0,
+      "trace_complete": true,
+      "consumption": {
+        "model_calls": 0,
+        "model_calls_without_usage": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "per_call": [],
+        "output_input_ratio": 0.0,
+        "max_call_output_input_ratio": 0.0,
+        "tool_calls": 1,
+        "tool_calls_without_args": 0,
+        "max_identical_tool_calls_in_a_row": 1,
+        "turns": 0,
+        "duration_s": 1.0
+      },
+      "findings": [],
       "review": false
     },
     {
@@ -30,6 +47,80 @@
       "truncated": false,
       "duplicate_start": false,
       "internal_errors": 0,
+      "trace_complete": true,
+      "consumption": {
+        "model_calls": 0,
+        "model_calls_without_usage": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "per_call": [],
+        "output_input_ratio": 0.0,
+        "max_call_output_input_ratio": 0.0,
+        "tool_calls": 1,
+        "tool_calls_without_args": 0,
+        "max_identical_tool_calls_in_a_row": 1,
+        "turns": 0,
+        "duration_s": 1.0
+      },
+      "findings": [],
+      "review": true
+    },
+    {
+      "end": "end",
+      "spans": {
+        "agent": 1,
+        "function": 4,
+        "generation": 4
+      },
+      "errors": 0,
+      "guardrails_triggered": 0,
+      "missing_parents": 0,
+      "unfinished": 0,
+      "truncated": false,
+      "duplicate_start": false,
+      "internal_errors": 0,
+      "trace_complete": true,
+      "consumption": {
+        "model_calls": 4,
+        "model_calls_without_usage": 0,
+        "input_tokens": 8000,
+        "output_tokens": 240,
+        "total_tokens": 8240,
+        "per_call": [
+          {
+            "input_tokens": 800,
+            "output_tokens": 60
+          },
+          {
+            "input_tokens": 1600,
+            "output_tokens": 60
+          },
+          {
+            "input_tokens": 2400,
+            "output_tokens": 60
+          },
+          {
+            "input_tokens": 3200,
+            "output_tokens": 60
+          }
+        ],
+        "output_input_ratio": 0.03,
+        "max_call_output_input_ratio": 0.075,
+        "tool_calls": 4,
+        "tool_calls_without_args": 0,
+        "max_identical_tool_calls_in_a_row": 4,
+        "turns": 0,
+        "duration_s": 1.0
+      },
+      "findings": [
+        {
+          "code": "LOOP",
+          "severity": "high",
+          "value": 4,
+          "threshold": 3
+        }
+      ],
       "review": true
     }
   ],
