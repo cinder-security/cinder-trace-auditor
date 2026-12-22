@@ -30,7 +30,7 @@ dependencies = ["openai-agents>=0.20.0"]
 socks = ["socksio>=1.0.0"]
 # Tools used by CI and by contributors. Pinned so results are reproducible.
 dev = [
-    "ruff==0.17.7",
+    "ruff==0.17.8",
     "mypy==2.4.1",
     # coverage 7.18 needs Python 3.11 or later; CI measures coverage on 3.13.
     "coverage[toml]==7.18.0; python_version >= '3.11'",
