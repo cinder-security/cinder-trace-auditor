@@ -2,7 +2,7 @@
 
 A local, bounded trace processor for the OpenAI Agents SDK for Python. It answers three questions per workflow: which types of operations finished, how much did it consume, and what warrants a closer look? It reports aggregate counts without copying prompts, tool arguments, results, names, metadata, or exception text into reports.
 
-Independent Cinder Security prototype · 0.1.1 · tested with openai-agents 0.20.0 to 0.27.0 · no affiliation with OpenAI.
+Independent Cinder Security prototype · 0.2.0 · tested with openai-agents 0.20.0 to 0.29.0 · no affiliation with OpenAI.
 
 ## Try it
 
@@ -40,9 +40,9 @@ Tracing must be enabled. This integration observes SDK events, not model interna
 | | Tested |
 |---|---|
 | Python | 3.10, 3.11, 3.12, 3.13 |
-| openai-agents | 0.20.0, 0.24.0, 0.26.2, 0.27.0 |
+| openai-agents | 0.20.0, 0.24.0, 0.26.2, 0.27.0, 0.29.0 |
 
-`tests/test_runner_e2e.py` runs a real `Runner` with a tool and an input guardrail against an offline fake model. CI repeats the suite every week against the latest SDK release.
+`tests/test_runner_e2e.py` runs a real `Runner` with a tool and an input guardrail against an offline fake model, and the SDK's own `OpenAIResponsesModel` and `OpenAIChatCompletionsModel` against offline fake clients, so token counts are read from the spans the SDK really creates. CI repeats the suite every week against the latest SDK release.
 
 ## Interpret the results
 
