@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cinder-trace-auditor"
 version = "0.2.0"
-description = "Content-free local trace summaries for OpenAI Agents SDK"
+description = "Content-free local trace summaries and denial-of-wallet findings for the OpenAI Agents SDK"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 authors = [{ name = "Esteban Ramos Castellanos" }]
-keywords = ["openai-agents", "tracing", "audit", "privacy", "ai-security"]
+keywords = ["openai-agents", "tracing", "audit", "privacy", "ai-security", "denial-of-wallet", "token-usage"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",

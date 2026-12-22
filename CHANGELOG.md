@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-12-21
 
 ### Changed
 - Reports have three new keys: `trace_complete`, `consumption` and `findings`. `review` is now also `true` when a report has a finding. Code that compares whole reports, or treats `review` as errors only, needs to expect this.

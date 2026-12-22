@@ -31,7 +31,13 @@ certificación ni aprobación de OpenAI.
 
 ## Instalación
 
-Todavía no está publicado en PyPI. Se instala desde el código:
+Desde PyPI:
+
+```bash
+python -m pip install cinder-trace-auditor
+```
+
+O desde el código:
 
 ```bash
 python3 -m venv .venv

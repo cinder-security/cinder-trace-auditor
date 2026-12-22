@@ -55,5 +55,5 @@ demo.py output matches example.json
 
 Built wheel and sdist cinder_trace_auditor-0.2.0: twine check --strict PASSED. Installed wheel on Python 3.13 with openai-agents 0.29.0: demo matches example.json
 Ruff and strict mypy clean. Branch coverage of cinder_trace.py: 98% (coverage.py, Python 3.13, SDK 0.29.0)
-Runs above: 2026-12-22, Linux cloud container. Token usage paths checked with the SDK's own OpenAIResponsesModel and OpenAIChatCompletionsModel against offline fake clients.
+Runs above: 2026-12-21 (America/Mexico_City), Linux cloud container. Token usage paths checked with the SDK's own OpenAIResponsesModel and OpenAIChatCompletionsModel against offline fake clients.
 No live model calls, credentials or production workloads in any run.
