@@ -57,6 +57,7 @@ jobs:
         run: |
           python examples/basic_add_processor.py
           python examples/offline_runner.py
+          python examples/denial_of_wallet.py
 
   coverage:
     name: Coverage
