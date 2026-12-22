@@ -6,7 +6,11 @@ Independent Cinder Security prototype · 0.2.0 · tested with openai-agents 0.20
 
 ## Try it
 
-Use a fresh process and Python 3.10 to 3.13. Installation needs a package index. The synthetic demo and test suite need no API key, model, GPU or external service.
+Install from PyPI with Python 3.10 to 3.13:
+
+    python -m pip install cinder-trace-auditor
+
+To run the synthetic demo and the test suite, use a fresh process and a clone of this repository. They need no API key, model, GPU or external service. Installation needs a package index.
 
     python3 -m venv .venv
     source .venv/bin/activate

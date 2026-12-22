@@ -49,5 +49,5 @@ patch release or documented with a temporary upper bound.
 ## Releases
 
 Releases are tagged `vX.Y.Z` on the default branch, with a GitHub release that
-links to the changelog entry. Publication to PyPI is planned through Trusted
-Publishing.
+links to the changelog entry. Publishing that GitHub release uploads the build to
+PyPI through Trusted Publishing (`.github/workflows/publish.yml`).
